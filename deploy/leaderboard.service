@@ -1,0 +1,15 @@
+# systemd unit for the server, copy to /etc/systemd/system/
+[Unit]
+Description=qaul game leaderboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=leaderboard
+WorkingDirectory=/var/lib/leaderboard
+ExecStart=/usr/local/bin/leaderboard --config /var/lib/leaderboard/config.toml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

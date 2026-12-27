@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>qaul bot leaderboard</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="/logo.svg" alt="qaul" width="56" height="56">
+    <div>
+      <h1 id="title">qaul bot leaderboard</h1>
+      <p id="summary"></p>
+    </div>
+  </header>
+  <main>
+    <p id="rules" hidden></p>
+    <ol id="users"></ol>
+    <p id="empty" hidden>Nobody has found a bot yet. Open the qaul app and be the first.</p>
+    <noscript><p>The leaderboard needs JavaScript.</p></noscript>
+  </main>
+  <p id="offline" role="status" hidden>Connection lost, reconnecting …</p>
+</body>
+</html>

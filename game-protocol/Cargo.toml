@@ -1,0 +1,16 @@
+[package]
+name = "game-protocol"
+description = "Signed event reports exchanged between the qaul bots and the leaderboard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+base64.workspace = true
+bs58.workspace = true
+ed25519-dalek = "2"
+hex = "0.4"
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

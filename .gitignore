@@ -1,0 +1,7 @@
+/target
+# local configuration and runtime data (contains private keys)
+/qauld-bot/config.toml
+/leaderboard/config.toml
+/data
+state/
+*.sqlite*

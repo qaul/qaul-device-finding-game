@@ -1,0 +1,16 @@
+# systemd unit for a raspberry pi, copy to /etc/systemd/system/
+[Unit]
+Description=qaul game bot
+After=network-online.target qauld.service
+Wants=network-online.target
+
+[Service]
+# The socket of qauld is only accessible by the user running qauld
+User=qaul
+WorkingDirectory=/var/lib/qauld-bot
+ExecStart=/usr/local/bin/qauld-bot --config /var/lib/qauld-bot/config.toml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

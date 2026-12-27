@@ -1,0 +1,22 @@
+# leaderboard configuration, copy to config.toml and adapt it
+
+# Address of the web server. Put a reverse proxy with TLS in front of it.
+listen = "127.0.0.1:8080"
+# SQLite data base file
+database = "leaderboard.sqlite"
+# Heading of the web page
+title = "qaul scavenger hunt"
+
+# Points for each event. They are applied to all recorded events, so changing
+# them (and restarting) recalculates the whole leaderboard.
+[points]
+welcome_delivered = 1
+code_word_received = 3
+
+# The allow list: only these bots can report events.
+# Add a [[bots]] block with the qaul user ID of each bot. Points from a bot which
+# is removed from the list no longer count.
+#
+# [[bots]]
+# user_id = "12D3KooW..."
+# name = "Entrance"        # optional, replaces the bot's qaul user name

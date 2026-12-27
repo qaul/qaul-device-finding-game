@@ -1,0 +1,40 @@
+# qauld-bot configuration
+#
+# Copy to config.toml and adapt it. Every bot should have its own code word.
+
+[messages]
+# Upper and lower case don't matter when a user sends it back.
+code_word = "mesh potato"
+
+# The texts can use the placeholders {user}, {bot} and {code_word}.
+welcome = """
+Hello {user}, you found {bot}!
+This earned you a point in the game.
+Send me the code word "{code_word}" to earn more points.
+"""
+success = "That's it, well done {user}! Now go and find the other bots and earn more points."
+wrong_code_word = "That's not my code word. Have another look at my first message."
+
+[qauld]
+# Socket of the running qauld daemon. It is created in the directory in which
+# qauld was started, and is only accessible by the user running qauld.
+# The bot also reads the key of its qaul account from the config.yaml next to it,
+# to sign the reports to the leaderboard.
+socket = "/var/lib/qauld/qauld.sock"
+
+[leaderboard]
+url = "https://leaderboard.example.org"
+
+[bot]
+# Contains the bot's memory of the known users.
+state_dir = "state"
+# Seconds between two checks for new users and message confirmations.
+poll_interval = 5
+# Where a direct neighbour counts as "directly connected": "lan", "ble", "internet".
+transports = ["lan", "ble"]
+# Stop answering a user after this many wrong code words. The correct code word
+# is still accepted afterwards.
+max_wrong_replies = 20
+# qaul user ids which are never contacted. Add the other bots here, if they can
+# connect directly to this one.
+ignore_users = []
