@@ -9,7 +9,7 @@ with them. The points are reported and shown on a leaderboard.
 | `qauld-bot`     | The bot. Runs next to a `qauld` daemon, e.g. on a raspberry pi       |
 | `leaderboard`   | Web server which receives the bots' reports and serves the web page  |
 | `game-protocol` | The signed reports, shared by both                                   |
-| `deploy`        | systemd units                                                        |
+| `deploy`        | systemd units, and [how to deploy a bot](deploy/README.md)           |
 
 ## How it works
 

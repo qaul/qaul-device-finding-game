@@ -1,0 +1,20 @@
+# systemd unit for a raspberry pi, copy to /etc/systemd/system/
+[Unit]
+Description=qaul daemon
+After=network-online.target bluetooth.service
+Wants=network-online.target
+
+[Service]
+User=qaul
+# qauld keeps its data in the working directory: /var/lib/qauld
+StateDirectory=qauld
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/qauld
+# config.yaml contains the private key of the bot's account
+UMask=0077
+ExecStart=/usr/bin/qauld
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
