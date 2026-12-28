@@ -50,8 +50,8 @@ If the Raspberry Pi runs out of memory, build with `cargo build --release -p qau
 ## 3. Start qauld
 
 ```sh
-sudo useradd --system --home-dir /var/lib/qauld --shell /usr/sbin/nologin qaul
-sudo usermod -aG bluetooth qaul
+sudo useradd --system --home-dir /var/lib/qauld --shell /usr/sbin/nologin qauld
+sudo usermod -aG bluetooth qauld
 
 cd ~/qaul-device-finding-game
 sudo cp deploy/qauld.service deploy/qauld-bot.service /etc/systemd/system/
@@ -77,8 +77,8 @@ sudo qauld-ctl -s /var/lib/qauld/qauld.sock transports list
 
 ```sh
 cd ~/qaul-device-finding-game
-sudo install -d -o qaul -g qaul -m 700 /var/lib/qauld-bot
-sudo install -o qaul -g qaul -m 600 qauld-bot/config.example.toml /var/lib/qauld-bot/config.toml
+sudo install -d -o qauld -g qauld -m 700 /var/lib/qauld-bot
+sudo install -o qauld -g qauld -m 600 qauld-bot/config.example.toml /var/lib/qauld-bot/config.toml
 sudo nano /var/lib/qauld-bot/config.toml
 ```
 
@@ -144,8 +144,8 @@ which use `~/qaul-device-finding-game`:
 ```sh
 sudo install -m 755 ~/qauld-bot /usr/local/bin/
 sudo cp ~/deploy/qauld.service ~/deploy/qauld-bot.service /etc/systemd/system/
-sudo install -d -o qaul -g qaul -m 700 /var/lib/qauld-bot
-sudo install -o qaul -g qaul -m 600 ~/config.example.toml /var/lib/qauld-bot/config.toml
+sudo install -d -o qauld -g qauld -m 700 /var/lib/qauld-bot
+sudo install -o qauld -g qauld -m 600 ~/config.example.toml /var/lib/qauld-bot/config.toml
 ```
 
 If you clone the SD card instead, do it **before step 3**. Otherwise all bots have the

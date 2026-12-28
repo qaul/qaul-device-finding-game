@@ -6,7 +6,7 @@ Wants=network-online.target
 
 [Service]
 # The socket of qauld is only accessible by the user running qauld
-User=qaul
+User=qauld
 WorkingDirectory=/var/lib/qauld-bot
 ExecStart=/usr/local/bin/qauld-bot --config /var/lib/qauld-bot/config.toml
 Restart=always
