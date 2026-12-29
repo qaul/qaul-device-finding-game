@@ -44,7 +44,7 @@ function fillRow(row, user) {
   row.replaceChildren(
     element("span", "rank", String(user.rank)),
     avatar(user.avatar),
-    element("div", "", name, badges),
+    element("div", "player", name, badges),
     points,
   );
 }
